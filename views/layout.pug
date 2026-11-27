@@ -1,0 +1,24 @@
+//- при необходимости располагаем метаданные на странице
+doctype html 
+html
+    head
+        //-чтобы можно было динамически подставлять заголовок
+        block title
+        //- подключаем файл со стилями.
+        link(rel="stylesheet", href="/styles/bootstrap.css")
+        link(rel="stylesheet", href="styles/layout.css")
+        //- блок для загрузки стилей со страниц, использующих этот шаблон. они будут загружаться в head
+        block styles
+    body.d-flex.flex-column.min-vh-100.m-0.p-0
+        header.bg-secondary.text-white.d-flex.justify-content-between.align-items-center.px-3
+            //- используем include, чтобы загрузить полностью содержимое другого pug-файла. они по сути будут статическими, но загружаться при каждом обращении к layout
+            include header.pug 
+        main.flex-grow-1.p-5.text-center.bg-light.text-primary
+            //-используем block, чтобы потом его динамически рендерить (но все равно на основании заранее созданных pug-файлов).
+            block content 
+        footer.flex-shrink-0.bg-secondary.text-light.text-center.py-2           
+            //-футер - тоже статика
+            include footer.pug  
+        //- блок для загрузки скриптов со страниц, использующих этот шаблон. они будут размещены после footer
+        block scripts
+            script(src="/js/bootstrap.js")

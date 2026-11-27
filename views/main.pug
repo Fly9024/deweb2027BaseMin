@@ -1,0 +1,19 @@
+extends layout 
+block title  
+    title #{title} 
+block styles
+    link(rel="stylesheet", href="/styles/main.css")
+block content 
+    h2 главная страница
+    .image-container
+        img.img-item(src="/media/main1.jpg")
+        img.img-item(src="/media/main2.jpg")
+        img.img-item(src="/media/main3.jpg")
+    if session.user 
+        p здравствуйте #{session.user.login} с ролью #{session.user.role}
+    else 
+        p войдите в систему
+
+    a(href="/userpage") страница пользователя
+    br
+    a(href="/adminpage") страница администратора

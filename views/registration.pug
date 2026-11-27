@@ -1,0 +1,53 @@
+extends layout 
+block title 
+    title страница регистрации
+block content
+    form(action="/registration", method="post")
+        p введите логин
+        //- # в разметке - это сокращенное id элемента        
+        input#login(
+            type="text", 
+            name="login", 
+            placeholder="введите логин", 
+            required,
+            pattern="[A-z0-9]{6,}",
+            title="Символы латиницы и цифры. Минимальная длина - 6 символов"
+            ) 
+        //-поле для сообщения, если логин будет занят
+        p#message       
+        p введите пароль        
+        input(
+            type="password", 
+            name="password", 
+            placeholder="введите пароль", 
+            required,
+            pattern="{8,}",
+            title="Минимальная длина - 8 символов"
+            )        
+        p введите ФИО        
+        input(
+            type="text", 
+            name="fio", 
+            placeholder="введите фамилию", 
+            required,
+            pattern="[А-я ]+",
+            title="Символы кириллицы"
+            )  
+        p введите телефон        
+        input#phone(
+            type="tel", 
+            name="phone",  
+            placeholder = '8(800)555-35-35'           
+            required            
+            )        
+        p введите e-mail        
+        input(
+            type="email", 
+            name="email",             
+            required            
+            )
+        br        
+        input(type="submit", value="Зарегистрироваться")    
+block scripts
+    script(src="/js/imask.js")        
+    script(src="js/registration.js", type="module")

@@ -1,0 +1,26 @@
+/* По умолчанию скрываем оба режима */
+.view-table-wrapper, .view-list-wrapper { display: none; }
+
+/* Показываем нужный в зависимости от класса родителя */
+#orders-container.view-table .view-table-wrapper { display: block; }
+#orders-container.view-list .view-list-wrapper { display: block; }
+
+button.active{
+    background-color:#6c757d;
+}
+
+/* стили для отображения списка с заявками */
+
+li {   
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+li:hover {
+    transform: scale(1.03); /* применяем анимацию (увеличиваем элемент на 3%) */    
+  }
+@media (max-width: 500px) {    
+    li {        
+        width: 300px;
+        font-size: 20px;
+    }   
+}
+

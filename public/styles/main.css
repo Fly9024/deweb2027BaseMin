@@ -1,0 +1,20 @@
+.image-container {
+    display: flex;
+    justify-content: center; /* Выравнивание по центру */
+    gap: 20px;              /* Расстояние между картинками */    
+  }
+  .img-item {
+    width: 400px;
+    height: auto;            /* Сохраняем пропорции */
+    object-fit: cover;       /* Красивое масштабирование внутри контейнера */
+  }
+  @media (max-width: 1240px) {
+    .image-container .img-item:nth-child(3) {
+        display: none;
+    }
+  }
+  @media (max-width: 840px) {
+    .image-container .img-item:nth-child(2) {
+      display: none;
+    }
+  }

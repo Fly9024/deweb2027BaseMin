@@ -1,0 +1,8 @@
+a(href="/").header-left.text-white
+    img(src="/media/logo.png", width=100)
+    h1 Конференции.РФ
+if session.user     
+    p здравствуйте #{session.user.login} с ролью #{session.user.role} &nbsp 
+        a(href="logout") (выйти)
+else 
+    a(href="login") войти

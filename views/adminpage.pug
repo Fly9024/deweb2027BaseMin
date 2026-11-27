@@ -1,0 +1,52 @@
+extends layout 
+block title 
+    title страница администратора
+block content 
+    p страница администратора #{session.user.login}      
+    .filters
+        form(action="/adminpage")
+            ul.d-flex.justify-content-center.gap-2            
+                li.card  Поиск по логину:
+                    br
+                    input(type="text", name="nameFilter" placeholder="введите логин" value = filters.nameFilter)
+                    br
+                li.card Фильтр по типу помещения:
+                    br
+                    select(name="roomFilter")
+                        option(value="") Без фильтра
+                        each room in ['аудитория','коворкинг','конференц-зал'] 
+                           option(value=room selected=(room==filters.roomFilter))= room 
+                li.card Сортировка по дате Заявки:
+                    br
+                    select(name="dateOrder")
+                        option(value="ASC" selected) По возрастанию
+                        option(value="DESC") По убыванию
+                            
+                li.card Подтверждение изменений
+                    input(type="submit", value="Применить фильтры")   
+    h3  Заявки пользователей:       
+    table.table.table-striped.table-hover.table-secondary.table-bordered.table-sm
+        tr
+            th Пользователь
+            th Помещение
+            th Забронированная дата
+            th Тип оплаты
+            th Статус
+            th Отзыв
+        each order in orders
+            tr
+                td  #{order.user} 
+                td  #{order.room}        
+                td  #{order.start_date}   
+                td  #{order.pay_type}
+                td                   
+                    select.select-status(name="status", data-id=order.id_order)
+                        each status in ['новая','в работе','завершена'] 
+                            option(value=status, selected=(status===order.status))= status
+                td 
+                    if (order.review)
+                        p #{order.review}       
+block scripts 
+    script(src="js/adminpage.js", type="module")
+
+    

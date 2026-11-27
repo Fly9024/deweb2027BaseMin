@@ -1,0 +1,23 @@
+extends layout 
+block title 
+    title  Страница добавления заявки
+block content  
+    h1 Страница добавления заявки пользователя #{session.user.login}
+    form(action="/addorder", method="post")
+        input(type="hidden", name="user", value=session.user.login)
+        p Выберите название помещения:
+        select(name="room")            
+                option(value= 'аудитория')= 'аудитория'   
+                option(value= 'коворкинг')= 'коворкинг'   
+                option(value= 'конференц-зал')= 'конференц-зал' 
+        p#datep Введите желаемую дату начала обучения
+        input#dateinput(type="date", name="date")
+        p Выберите способ оплаты:
+        select(name="payType")
+            option(value= 'наличные')= 'наличные' 
+            option(value= 'банковская карта')= 'банковская карта' 
+        br   
+        input(type="submit", value="Отправить")   
+block scripts
+    script(src="/js/imask.js")        
+    script(src="js/addorder.js", type="module")

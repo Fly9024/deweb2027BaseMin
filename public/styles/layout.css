@@ -1,0 +1,67 @@
+@font-face {
+  font-family: PTSans;
+  src: url('/fonts/PTSans-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: PTSans;
+  src: url('/fonts/PTSans-Bold.ttf') format('truetype');
+  font-weight: bold;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: PTSans;
+  src: url('/fonts/PTSans-Italic.ttf') format('truetype');
+  font-weight: normal;
+  font-style: italic;
+}
+@font-face {
+  font-family: PTSans;
+  src: url('/fonts/PTSans-BoldItalic.ttf') format('truetype');
+  font-weight: bold;
+  font-style: italic;
+}
+
+/* Обнуляем базовые отступы браузера */
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%; /* Обязательно для отсчета высоты */   
+    font-size: 16px;
+  }
+
+  h1 {font-size: 36px;}  
+  h2 {font-size: 24px;}
+  h3 {font-size: 18px;}
+  
+  .header-left {
+    display: flex;   
+    align-items: center; 
+  }
+:root {
+ --bs-body-font-family: 'PTSans';
+
+   /* Голубой -> Primary (основной цвет акцентов и ссылок) */
+  --bs-primary: #007bff;
+  --bs-primary-rgb: 0, 123, 255;
+
+
+  /* Темно-синий -> Dark (вместо стандартного черного будет твой темно-синий) */
+  --bs-dark: #0d47a1;
+  --bs-dark-rgb: 13, 71, 161;
+
+  /* Серый -> Secondary (второстепенные элементы, шапка, футер) */
+  --bs-secondary: #6c757d;
+  --bs-secondary-rgb: 108, 117, 125;
+
+  /* Фон -> Light (светлый фон блоков и страницы) */
+  --bs-light: #f8f9fa;
+  --bs-light-rgb: 248, 249, 250;
+  --bs-body-bg: #f8f9fa; /* Дополнительно ставит этот цвет фоном всей страницы */
+
+  /* Выделяющий -> White (белый цвет) */
+  --bs-white: #ffffff;
+  --bs-white-rgb: 255, 255, 255;
+}

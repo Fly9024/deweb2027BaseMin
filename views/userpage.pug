@@ -1,0 +1,65 @@
+extends layout 
+mixin review(idOrder)
+    br
+    button.btn-review(data-id=idOrder) оставить отзыв
+block title 
+    title #{title}
+//- Пробрасываем стили в head родительского шаблона
+block styles    
+    link(rel="stylesheet", href="/styles/userpage.css")
+block content  
+    p страница пользователя #{session.user.login}
+    a(href="/addorder") Добавить заявку    
+    h3  Мои заявки:
+    button#btn-table.view-btn Отобразить в виде таблицы
+    button#btn-list.view-btn Отобразить в виде списка
+    //- родительский div - элемент, в который будет загружаться список или таблица    
+    #orders-container
+        //- Вариант 1: Таблица
+        .view-table-wrapper
+            table.table.table-striped.table-hover.table-secondary.table-bordered.table-sm
+                tr
+                    th Помещение
+                    th Забронированная дата
+                    th Тип оплаты
+                    th Статус
+                    th Отзыв
+                each order in orders
+                    tr
+                        td  #{order.room}        
+                        td  #{order.start_date}   
+                        td  #{order.pay_type}
+                        td  #{order.status}
+                            if (order.status=='завершена')
+                                +review(order.id_order)
+                        td 
+                            if (order.review)
+                                p #{order.review}
+
+                        
+        //- Вариант 2: Список
+        .view-list-wrapper
+            ul.d-flex.justify-content-center.gap-2
+                each order in orders
+                    li.card.text-bg-primary.text-center.rounded-3.fs-sm-3
+                        p Помещение:
+                            br
+                            b #{order.room} 
+                        p Забронированная дата:
+                            br
+                            b #{order.start_date} 
+                        p Тип оплаты:
+                            br
+                            b #{order.pay_type}
+                        p Статус:
+                            br
+                            b #{order.status}
+                            if (order.status=='завершена')
+                                +review(order.id_order)
+                        if (order.review)
+                            p  Отзыв:                            
+                            b #{order.review}
+block scripts 
+    script(src="js/userpage.js", type="module")
+
+    
