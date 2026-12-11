@@ -1,5 +1,9 @@
-const { Sequelize, Model, where } = require('sequelize'); //подключаем ORM
-const initModels = require('../models/init-models'); // Путь к сгенерированной папке с контекстом модели БД
+import {Sequelize} from 'sequelize';
+import initModels from '../models/init-models.js';
+import { Op }  from 'sequelize'; //для более сложных операций на фильтрацию данных
+
+//const { Sequelize } = require('sequelize'); //подключаем ORM
+//const initModels = require('../models/init-models'); // Путь к сгенерированной папке с контекстом модели БД
 const sequelize = new Sequelize(
     {
         dialect:'sqlite',
@@ -9,9 +13,9 @@ const sequelize = new Sequelize(
 );
 const models = initModels(sequelize);//инициализируем модель, чтобы программно к ней обращаться
 
-exports.logIn = async (login,password) =>!! await (models.users.findOne({where:{login:login,password:password}}));   //возвращает истину, если пользователь есть в БД
+export const logIn = async (login,password) =>!! await (models.users.findOne({where:{login:login,password:password}}));   //возвращает истину, если пользователь есть в БД
 
-exports.addUser = async (newuser) => {//добавление пользователя. данные передаются с формы в теле запроса
+export const addUser = async (newuser) => {//добавление пользователя. данные передаются с формы в теле запроса
   try{
     await  models.users.create({//методы sequilize - асинхронные
       login:newuser.login, //перечисляем сначала поля родительской сущности
@@ -27,11 +31,11 @@ exports.addUser = async (newuser) => {//добавление пользоват�
   }
 }
 //функция для проверки уникальности логина
-exports.checkLogin = async (login)=>!!await models.users.findOne({ where: { login:login }, attributes: ['login']});
+export const checkLogin = async (login)=>!!await models.users.findOne({ where: { login:login }, attributes: ['login']});
 
 
 //добавление заявки в базу
-exports.addOrder = async (order) => {
+export const addOrder = async (order) => {
   try {
     await models.orders.create({
       start_date:order.date,
@@ -48,8 +52,8 @@ exports.addOrder = async (order) => {
 };
 
 //список заявок пользователя или администратора с учетом фильтров
-exports.orderList = async (filters) => {  
-  const { Op } = require('sequelize'); //для более сложных операций на фильтрацию данных
+export const orderList = async (filters) => {  
+  
   const whereCondition={};
   let orders=[['start_date','ASC']];; //по умолчанию сортируем по возрастанию
   if (filters.nameFilter){
@@ -70,7 +74,7 @@ exports.orderList = async (filters) => {
 };
 
 //обновление статуса заявки в модели
-exports.updateOrderStatus = async(idOrder,Status) => 
+export const updateOrderStatus = async(idOrder,Status) => 
   {
     const updatedFields={};
     updatedFields.status = Status;
@@ -81,4 +85,4 @@ exports.updateOrderStatus = async(idOrder,Status) =>
   }
 
 //обновление отзыва на заявку
-exports.updateOrderReview = async (idOrder,review) => await models.orders.update({review:review},{where:{id_order:idOrder}});
+export const updateOrderReview = async (idOrder,review) => await models.orders.update({review:review},{where:{id_order:idOrder}});

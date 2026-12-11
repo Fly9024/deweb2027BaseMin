@@ -1,14 +1,23 @@
 
-const path = require('path');//подключаем модуль с путями для маршрутизации по папкам
-const pathcontrollers = require('./controllers/pugcontroller');//функции контроллеров для маршрутов
-const apicontrollers = require('./controllers/apicontrollers');//функции контроллеров для API
+const __dirname = import.meta.dirname;
+//const path = require ('path');//подключаем модуль с путями для маршрутизации по папкам
+import path from 'path';
+//const pathcontrollers = require('./controllers/pugcontroller');//функции контроллеров для маршрутов
+import * as pathcontrollers from '#controllers/pugcontroller';
+//const apicontrollers = require('./controllers/apicontrollers');//функции контроллеров для API
+import apicontrollers from '#controllers/apicontrollers';
+//const checkRole = require("./repository/auth");//импорт middleware для авторзации
+//import {checkRole} from './repository/auth.js';
+import {checkRole} from '#repo/auth';
 
-const checkRole = require("./repository/auth");//импорт middleware для авторзации
+//const express = require('express');//подключаем зависимость с экспрессом
+import express from 'express'
 
-const express = require('express');//подключаем зависимость с экспрессом
-const session = require('express-session');//подключаем функционал для работы с сессиями
+
+//const session = require('express-session');//подключаем функционал для работы с сессиями
+import session from 'express-session';
+
 const app = express();//создаем приложение express
-
 
 app.use(express.json());//middleware для парсинга json в express (без нее не распарсится тело асинхронного post-запроса в формате json)
 app.use(express.urlencoded({ extended: true }));// Позволяет Express читать данные из обычных HTML-форм (POST запросы)
@@ -32,8 +41,6 @@ app.use('/js/imask.js', express.static(path.join(__dirname, '/node_modules/imask
 app.use('/styles/bootstrap.css', express.static(path.join(__dirname, '/node_modules/bootstrap/dist/css/bootstrap.min.css')));
 app.use('/js/bootstrap.js', express.static(path.join(__dirname, '/node_modules/bootstrap/dist/js/bootstrap.bundle.min.js')));
 
-
-
 app.set("view engine","pug"); //выбрать для использования web-движок pug
 
 app.get("/",pathcontrollers.mainrender);
@@ -47,17 +54,10 @@ app.post('/registration',pathcontrollers.regPost);//форма со страни
 app.get('/addorder',checkRole("Пользователь"),pathcontrollers.addOrderPage);
 app.post('/addorder',checkRole("Пользователь"),pathcontrollers.addOrderPost);
 
-
-
-
-
 const apiRouter = express.Router();//создание объекта Router
 apiRouter.get('/check-login',apicontrollers.checkLogin);//задание роутеру его дочернего пути (без /api)
 apiRouter.post('/change-status',apicontrollers.changeStatus);
 apiRouter.post('/change-review',apicontrollers.changeReview);
 app.use('/api',apiRouter);//сопоставление роутера с родительским путем /api
-
-
-
 
 app.listen(3000);//сервер прослушивает запросы с localhost на 3000 порту

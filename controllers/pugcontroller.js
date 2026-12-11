@@ -1,8 +1,13 @@
-const db = require('../repository/dbfunctions');
+//const db = require('../repository/dbfunctions');
+//import * as db from '../repository/dbfunctions.js'
+import * as db from '#repo/dbfunctions';
 
-exports.mainrender = (req, res) => res.render("main",{title:"главная страница"});//убрали добавление пользователя. 
-exports.loginrender = (req, res) => res.render("login",{title:"страница входа в систему"});
-exports.loginPost = async (req, res) => { //обработчик post-запроса со страницы авторизации
+
+export const mainrender = (req, res) => res.render("main",{title:"главная страница"});//убрали добавление пользователя. 
+
+export const loginrender = (req, res) => res.render("login",{title:"страница входа в систему"});
+
+export const loginPost = async (req, res) => { //обработчик post-запроса со страницы авторизации
     const { login, password } = req.body; //получаем из тела запроса передаваемые логин и пароль
     if (login ==='Conf2027' && password=="Demo77")
     {
@@ -21,33 +26,37 @@ exports.loginPost = async (req, res) => { //обработчик post-запро
           role:"Пользователь"
         }   
       }    
-    }
-    
+    }   
     
     
     res.redirect('/');//в любом случае после этого переходим на главную страницу
   };
-  exports.logout = (req, res) => {//выход из системы
+
+  export const logout = (req, res) => {//выход из системы
     req.session.destroy(() => { // Удаляем сессию на сервере
       res.clearCookie('connect.sid'); // Очищаем куку в браузере (имя по умолчанию в express-session)
       res.redirect('/login'); //затем переадресовываем на страницу входа (но можно реализовать и другую логику)
     });
   };
   
-  exports.userPage = async (req, res) => res.render("userpage",{title:"страница пользователя",orders: await db.orderList({nameFilter:req.session.user.login})});  
-  exports.adminPage =async (req, res) => res.render("adminpage",{
+  export const userPage = async (req, res) => res.render("userpage",{title:"страница пользователя",orders: await db.orderList({nameFilter:req.session.user.login})});  
+  
+  export const adminPage =async (req, res) => res.render("adminpage",{
     title:"страница администратора",
     filters: req.query,
     orders: await db.orderList(req.query)    
   });
-  exports.regPage = (req, res) => res.render("registration");
-  exports.regPost = async (req, res) => {   
+  
+  export const regPage = (req, res) => res.render("registration");
+  
+  export const regPost = async (req, res) => {   
     await db.addUser(req.body);//за добавление в базу отвечает соответствующая функция
     res.redirect('/login');//после регистрации переходим на страницу входа
   };
 
-  exports.addOrderPage = async (req,res) => res.render("addorder");  
-  exports.addOrderPost = async (req,res) =>{
+  export const addOrderPage = async (req,res) => res.render("addorder");  
+ 
+  export const addOrderPost = async (req,res) =>{
       await db.addOrder(req.body); 
       res.redirect('/userpage');
   };

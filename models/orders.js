@@ -1,6 +1,9 @@
-const Sequelize = require('sequelize');
-module.exports = function(sequelize, DataTypes) {
-  return sequelize.define('orders', {
+import _sequelize from 'sequelize';
+const { Model, Sequelize } = _sequelize;
+
+export default class orders extends Model {
+  static init(sequelize, DataTypes) {
+  return super.init({
     id_order: {
       autoIncrement: true,
       type: DataTypes.INTEGER,
@@ -40,4 +43,5 @@ module.exports = function(sequelize, DataTypes) {
     tableName: 'orders',
     timestamps: false
   });
-};
+  }
+}

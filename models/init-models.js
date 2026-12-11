@@ -1,10 +1,11 @@
-var DataTypes = require("sequelize").DataTypes;
-var _orders = require("./orders");
-var _users = require("./users");
+import _sequelize from "sequelize";
+const DataTypes = _sequelize.DataTypes;
+import _orders from  "./orders.js";
+import _users from  "./users.js";
 
-function initModels(sequelize) {
-  var orders = _orders(sequelize, DataTypes);
-  var users = _users(sequelize, DataTypes);
+export default function initModels(sequelize) {
+  const orders = _orders.init(sequelize, DataTypes);
+  const users = _users.init(sequelize, DataTypes);
 
   orders.belongsTo(users, { as: "user_user", foreignKey: "user"});
   users.hasMany(orders, { as: "orders", foreignKey: "user"});
@@ -14,6 +15,3 @@ function initModels(sequelize) {
     users,
   };
 }
-module.exports = initModels;
-module.exports.initModels = initModels;
-module.exports.default = initModels;
